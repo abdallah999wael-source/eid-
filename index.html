@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Eid ✨</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4a1e4a 0%, #2b0d2b 50%, #170317 100%);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ff758c;
+        }
+        .container {
+            background-color: rgba(31, 8, 31, 0.9);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #ff758c;
+        }
+        h1 {
+            color: #ff7eb3;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #ffb6c1;
+            font-size: 16px;
+        }
+        .scrambled-letters {
+            background-color: #ff758c;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #1f081f;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 2px dashed #ff7eb3;
+        }
+        button {
+            background: linear-gradient(135deg, #ff758c 0%, #ff4757 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);
+        }
+        .step {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ff758c;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            color: #fff;
+        }
+        input:focus {
+            border-color: #ff7eb3;
+            box-shadow: 0 0 8px rgba(255, 117, 140, 0.5);
+        }
+        #errorMsg {
+            color: #ff4757;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+            direction: rtl;
+        }
+        .final-messages {
+            margin-top: 20px;
+        }
+        .small-flowers {
+            font-size: 16px;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+        }
+        .msg-arabic {
+            direction: rtl;
+            text-align: right;
+            font-size: 19px;
+            color: #ffb6c1;
+            font-weight: 500;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+        }
+        .msg-english {
+            direction: ltr;
+            text-align: left;
+            font-size: 17px;
+            color: #ff758c;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            border-top: 2px dotted #ff758c;
+            padding-top: 20px;
+        }
+        .signature {
+            font-family: 'Georgia', serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff7eb3;
+            text-align: right;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="step1" class="step active">
+            <h1>Welcome! ✨🌸</h1>
+            <p>Welcome to this special space. I have prepared this little surprise for you for Eid, I hope you like it and that it brings joy to your heart. Click the button below to continue!💖</p>
+            <button onclick="nextStep(2)">Next 👉</button>
+        </div>
+
+        <div id="step2" class="step">
+            <h1>Solve the Puzzle 🧩</h1>
+            <p>Unscramble these letters to find the secret passcode we agreed upon! 👇</p>
+            
+            <div class="scrambled-letters"> ح - ب - ك - ب </div>
+            
+            <br>
+            <input type="text" id="secretInput" placeholder="Type the passcode here...">
+            <br>
+            <button onclick="checkSecret()">Verify 🔍</button>
+            <p id="errorMsg" style="display:none;">محاوله ثانيه يا روحي 🥺❤️</p>
+        </div>
+
+        <div id="step3" class="step">
+            <h1>Happy Eid Mubarak! 🎉❤️</h1>
+            
+            <div class="final-messages">
+                <div class="small-flowers">🌸 💮 🪻 🌸 🪻 💮 🌸</div>
+                
+                <div class="msg-arabic">
+                    كل سنة وأنتِ طيبة يا مريم، وكل عيد وأنتِ منورة دنيتي ومعايا دايماً يا رب. وجودكِ في حياتي هو اللي بيخلّي للعيد طعم وفرحة حقيقية مابتخلصش، وأنتِ أصلاً أجمل حاجة في العيد وفي كل أعيادي كلها. ربنا يخلينا دايماً مع بعض وميحرمنيش من ضحكتك ولا من وجودك جنبي في كل السنين اللي جاية، وأنتِ دايماً مبسوطة وفي أحسن حال وبألف صحة. 🥰🎈🌸
+                </div>
+                
+                <div class="signature">
+                    With all my love, <br>
+                    ✨ Abdullah Wael ✨
+                </div>
+                
+                <div class="msg-english">
+                    To the wonderful Mariam, wishing you a beautiful and blessed Eid. May this special occasion bring endless happiness, peace, and love to your heart. I am truly grateful to celebrate this day with you, and I look forward to sharing many more joyful years ahead in perfect health and success. 💝✨🌟
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        function checkSecret() {
+            const input = document.getElementById('secretInput').value.trim();
+            if (input === 'بحبك') {
+                nextStep(3);
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('secretInput').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
